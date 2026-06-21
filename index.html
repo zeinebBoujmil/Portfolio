@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zeineb Boujmil – Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0D0D14;
+    --bg2: #13131F;
+    --bg3: #1A1A2E;
+    --gold: #C9A96E;
+    --gold-light: #E8C98A;
+    --white: #F0EDE8;
+    --muted: #7A7A9A;
+    --border: rgba(201,169,110,0.18);
+    --card: rgba(255,255,255,0.03);
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(13,13,20,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 70% 50%, rgba(201,169,110,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    max-width: 1100px;
+    width: 100%;
+  }
+  .hero-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    opacity: 0.85;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+  .hero-name span { color: var(--gold); }
+  .hero-title {
+    font-size: 1rem;
+    color: var(--muted);
+    font-weight: 400;
+    margin-bottom: 2rem;
+    letter-spacing: 0.03em;
+  }
+  .hero-bio {
+    font-size: 0.95rem;
+    color: rgba(240,237,232,0.75);
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    max-width: 440px;
+  }
+  .hero-cta-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.75rem 1.8rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--bg);
+    border: 2px solid var(--gold);
+  }
+  .btn-primary:hover { background: var(--gold-light); border-color: var(--gold-light); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--gold);
+    border: 2px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--gold); }
+
+  /* HERO VISUAL: Pipeline animation */
+  .hero-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    position: relative;
+  }
+  .pipeline {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    width: 100%;
+    max-width: 340px;
+  }
+  .pipe-step {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+    padding: 0.5rem 0;
+  }
+  .pipe-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+    box-shadow: 0 0 14px rgba(201,169,110,0.6);
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+  .pipe-step:nth-child(2) .pipe-dot { animation-delay: 0.3s; }
+  .pipe-step:nth-child(3) .pipe-dot { animation-delay: 0.6s; }
+  .pipe-step:nth-child(4) .pipe-dot { animation-delay: 0.9s; }
+  .pipe-step:nth-child(5) .pipe-dot { animation-delay: 1.2s; }
+  .pipe-step:nth-child(6) .pipe-dot { animation-delay: 1.5s; }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  .pipe-line {
+    position: absolute;
+    left: 5.5px; top: 100%;
+    width: 1px; height: 100%;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    opacity: 0.3;
+  }
+  .pipe-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--white);
+    opacity: 0.8;
+  }
+  .pipe-sublabel {
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-left: 2rem;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .pipe-group {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .pipe-connector {
+    width: 1px;
+    background: linear-gradient(to bottom, rgba(201,169,110,0.4), rgba(201,169,110,0.1));
+    margin-left: 5.5px;
+    height: 28px;
+  }
+
+  /* SECTIONS */
+  section { padding: 5rem 4rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700;
+    margin-bottom: 3rem;
+    line-height: 1.15;
+  }
+  .divider {
+    width: 48px; height: 2px;
+    background: var(--gold);
+    margin-bottom: 3rem;
+    opacity: 0.7;
+  }
+
+  /* EXPERIENCE TIMELINE */
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 200px 1px 1fr;
+    gap: 0 2.5rem;
+    padding-bottom: 3rem;
+    position: relative;
+  }
+  .tl-date {
+    text-align: right;
+    padding-top: 0.2rem;
+  }
+  .tl-date-range {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .tl-company {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .tl-spine {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+  .tl-node {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--gold);
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+    box-shadow: 0 0 10px rgba(201,169,110,0.4);
+    transition: all 0.2s;
+  }
+  .tl-item:hover .tl-node { background: var(--gold); }
+  .tl-wire {
+    flex: 1;
+    width: 1px;
+    background: linear-gradient(to bottom, rgba(201,169,110,0.4), rgba(201,169,110,0.05));
+    margin-top: 4px;
+  }
+  .tl-content { padding-top: 0; }
+  .tl-role {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+    line-height: 1.3;
+  }
+  .tl-type {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.8rem;
+    opacity: 0.8;
+  }
+  .tl-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .tl-bullets li {
+    font-size: 0.87rem;
+    color: rgba(240,237,232,0.7);
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.6;
+  }
+  .tl-bullets li::before {
+    content: '›';
+    position: absolute; left: 0;
+    color: var(--gold);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .tl-tags {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+    margin-top: 0.8rem;
+  }
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 3px;
+    background: rgba(201,169,110,0.08);
+    border: 1px solid rgba(201,169,110,0.2);
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+
+  /* SKILLS */
+  .skills-bg { background: var(--bg2); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-card:hover {
+    border-color: rgba(201,169,110,0.4);
+    transform: translateY(-3px);
+  }
+  .skill-card-icon {
+    font-size: 1.4rem;
+    margin-bottom: 0.7rem;
+  }
+  .skill-card-title {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.8rem;
+  }
+  .skill-tags {
+    display: flex; flex-wrap: wrap; gap: 0.35rem;
+  }
+  .skill-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.18rem 0.5rem;
+    border-radius: 3px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: rgba(240,237,232,0.65);
+  }
+
+  /* GITHUB PROJECTS */
+  .projects-section { background: var(--bg); }
+  .github-banner {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1.2rem 2rem;
+    background: rgba(201,169,110,0.06);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 2.5rem;
+  }
+  .github-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--bg3));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .github-handle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--white);
+    font-weight: 500;
+  }
+  .github-sub {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.15rem;
+  }
+  .github-link {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--gold);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 0.4rem 0.9rem;
+    border-radius: 4px;
+    transition: border-color 0.2s;
+  }
+  .github-link:hover { border-color: var(--gold); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.4rem;
+  }
+  .proj-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    transition: border-color 0.25s, transform 0.25s;
+    cursor: pointer;
+  }
+  .proj-card:hover {
+    border-color: rgba(201,169,110,0.5);
+    transform: translateY(-4px);
+  }
+  .proj-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.8rem; }
+  .proj-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+  .proj-status {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
+  }
+  .status-live { background: rgba(80,200,120,0.12); color: #50C878; border: 1px solid rgba(80,200,120,0.25); }
+  .status-wip { background: rgba(201,169,110,0.1); color: var(--gold); border: 1px solid rgba(201,169,110,0.2); }
+  .proj-name {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--white);
+    line-height: 1.3;
+  }
+  .proj-desc {
+    font-size: 0.84rem;
+    color: rgba(240,237,232,0.65);
+    line-height: 1.65;
+    flex: 1;
+  }
+  .proj-stack { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .proj-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--gold);
+    text-decoration: none;
+    margin-top: 0.3rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--border);
+    width: 100%;
+    opacity: 0.85;
+    transition: opacity 0.2s;
+  }
+  .proj-link:hover { opacity: 1; }
+  .proj-link svg { flex-shrink: 0; }
+
+  /* FORMATION */
+  .formation-bg { background: var(--bg2); }
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.8rem;
+    transition: border-color 0.2s;
+  }
+  .edu-card:hover { border-color: rgba(201,169,110,0.4); }
+  .edu-period {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+  .edu-degree {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+    line-height: 1.4;
+  }
+  .edu-school {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  /* CONTACT */
+  .contact-section { background: var(--bg3); }
+  .contact-card {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .contact-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .contact-chip {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--white);
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .contact-chip:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 4rem;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    opacity: 0.6;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 6rem 1.5rem 3rem; }
+    .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .hero-visual { display: none; }
+    .tl-item { grid-template-columns: 90px 1px 1fr; gap: 0 1.2rem; }
+    .edu-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ZB</div>
+  <div class="nav-links">
+    <a href="#experience">Expérience</a>
+    <a href="#competences">Compétences</a>
+    <a href="#projets">Projets</a>
+    <a href="#formation">Formation</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <div class="hero-bg"></div>
+  <div class="hero-grid">
+    <div>
+      <h1 class="hero-name">Zeineb<br><span>Boujmil</span></h1>
+      <p class="hero-title">Développeuse MERN · DevOps · Chef de Projet</p>
+      <p class="hero-bio">Future ingénieure diplômée, en alternance chez SFR. Double vision technique et projet — du développement Full Stack à l'automatisation DevOps, je conçois des solutions fiables, structurées et orientées métier.</p>
+      <div class="hero-cta-group">
+        <a href="#projets" class="btn btn-primary">Voir mes projets</a>
+        <a href="#contact" class="btn btn-ghost">Me contacter</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="pipeline">
+        <div class="pipe-group">
+          <div class="pipe-step">
+            <div class="pipe-dot"></div>
+            <span class="pipe-label">📋 Analyse des besoins</span>
+          </div>
+          <div class="pipe-connector"></div>
+          <div class="pipe-step">
+            <div class="pipe-dot"></div>
+            <span class="pipe-label">⚙️ Développement MERN</span>
+          </div>
+          <div class="pipe-connector"></div>
+          <div class="pipe-step">
+            <div class="pipe-dot"></div>
+            <span class="pipe-label">🔐 Sécurité & Auth</span>
+          </div>
+          <div class="pipe-connector"></div>
+          <div class="pipe-step">
+            <div class="pipe-dot"></div>
+            <span class="pipe-label">🐳 Docker · Kubernetes</span>
+          </div>
+          <div class="pipe-connector"></div>
+          <div class="pipe-step">
+            <div class="pipe-dot"></div>
+            <span class="pipe-label">🚀 CI/CD · Jenkins</span>
+          </div>
+          <div class="pipe-connector"></div>
+          <div class="pipe-step">
+            <div class="pipe-dot"></div>
+            <span class="pipe-label">📊 Monitoring · Grafana</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPÉRIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <h2 class="section-title">Expériences Professionnelles</h2>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-date">
+          <span class="tl-date-range">09/2024 → 08/2026</span>
+          <span class="tl-company">SFR · Paris</span>
+        </div>
+        <div class="tl-spine">
+          <div class="tl-node"></div>
+          <div class="tl-wire"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-role">Chef de Projet / Développeur Full Stack</div>
+          <div class="tl-type">Alternance · En cours</div>
+          <ul class="tl-bullets">
+            <li>Conception, développement, automatisation, mise en service et déploiement d’une application web MERN dédiée à la gestion et au suivi des mises en production.</li>
+            <li>Développement d’API REST sécurisées et consommation d’API internes afin de fiabiliser les échanges inter-applicatifs et l’intégration avec les outils métiers.</li>
+            <li>Renforcement de la sécurité applicative via une authentification d’entreprise intégrée à un service SOAP.</li>
+            <li>Automatisation d’une chaîne ETL via scripts Node.js/Shell pour alimenter les données en temps réel dans MongoDB.</li>
+            <li>Mise en place d’une architecture MongoDB Replica Set afin d’améliorer la disponibilité, la réplication et la robustesse de la base de données.</li>
+            <li>Pilotage fonctionnel du projet : analyse des besoins métiers, coordination des tâches, accompagnement utilisateurs, documentation et suivi jusqu’à la mise en production.</li>
+            <li>Développement d’un chatbot basé sur un module NLP, avec Gemma 4 exécuté localement via Ollama, permettant d’interroger les statistiques et le scoring des MEPs.</li>
+          </ul>
+          <div class="tl-tags">
+            <span class="tag">MongoDB</span><span class="tag">React</span><span class="tag">Node.js</span>
+            <span class="tag">Express</span><span class="tag">SOAP</span><span class="tag">ETL</span><span class="tag">Gemma 4</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">
+          <span class="tl-date-range">02/2023 → 06/2023</span>
+          <span class="tl-company">Addixo · Tunisie</span>
+        </div>
+        <div class="tl-spine">
+          <div class="tl-node"></div>
+          <div class="tl-wire"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-role">Développeur Full Stack</div>
+          <div class="tl-type">Stage PFE</div>
+          <ul class="tl-bullets">
+            <li>Conception et développement d’un module de gestion de stock pour une solution MES Smart Factory, dédiée au suivi des flux industriels.</li>
+            <li>Développement d’API REST avec Java 8, Spring Boot et JPA afin d’assurer la communication entre le frontend et la base de données MySQL.</li>
+            <li>Création d’interfaces web dynamiques avec Angular et PrimeNG pour la gestion des articles, des mouvements de stock et des opérations utilisateur.</li>
+            <li>Intégration de fonctionnalités de scan et d’impression de codes-barres pour faciliter l’identification et le suivi des produits.</li>
+            <li>Mise en place de l’internationalisation i18n afin de rendre l’application adaptable à plusieurs langues.</li>
+            <li>Participation au suivi Agile Scrum du projet, avec organisation du travail en sprints, versioning GitHub et documentation technique.</li>
+          </ul>
+          <div class="tl-tags">
+            <span class="tag">Angular</span><span class="tag">Spring Boot</span><span class="tag">SQL</span><span class="tag">Scrum</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">
+          <span class="tl-date-range">07/2022 → 09/2022</span>
+          <span class="tl-company">CED · Tunisie</span>
+        </div>
+        <div class="tl-spine">
+          <div class="tl-node"></div>
+          <div class="tl-wire"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-role">Développeur Full Stack</div>
+          <div class="tl-type">Stage d'été</div>
+          <ul class="tl-bullets">
+            <li>Développement d’une interface web de gestion de facturation pour le secteur de l’assurance, en environnement Angular, .NET et C#.</li>
+            <li>Participation à l’analyse des besoins fonctionnels afin d’adapter les écrans aux processus métiers de facturation.</li>
+            <li>Correction d’anomalies applicatives et amélioration de la stabilité de l’application existante.</li>
+            <li>Application de bonnes pratiques de développement pour rendre le code plus lisible, maintenable et cohérent avec l’existant.</li>
+            <li>Collaboration avec l’équipe technique pour comprendre l’architecture du projet et intégrer progressivement les évolutions demandées.</li>
+          </ul>
+          <div class="tl-tags">
+            <span class="tag">Angular</span><span class="tag">.NET</span><span class="tag">C#</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COMPÉTENCES -->
+<section id="competences" class="skills-bg">
+  <div class="section-inner">
+    <h2 class="section-title">Compétences</h2>
+
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <div class="skill-card-icon">💻</div>
+        <div class="skill-card-title">Langages & Développement</div>
+        <div class="skill-tags">
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">TypeScript</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Java</span>
+          <span class="skill-tag">C#</span>
+          <span class="skill-tag">Shell</span>
+          <span class="skill-tag">React.js</span>
+          <span class="skill-tag">Angular</span>
+          <span class="skill-tag">Next.js</span>
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">Express.js</span>
+          <span class="skill-tag">Spring Boot</span>
+          <span class="skill-tag">.NET</span>
+          <span class="skill-tag">API REST</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-card-icon">🗄️</div>
+        <div class="skill-card-title">Bases de données & Data</div>
+        <div class="skill-tags">
+          <span class="skill-tag">MongoDB</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">Oracle</span>
+          <span class="skill-tag">Replica Set</span>
+          <span class="skill-tag">ETL</span>
+          <span class="skill-tag">Indexation</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-card-icon">🚀</div>
+        <div class="skill-card-title">DevOps & Cloud</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">Kubernetes</span>
+          <span class="skill-tag">Jenkins</span>
+          <span class="skill-tag">CI/CD</span>
+          <span class="skill-tag">Terraform</span>
+          <span class="skill-tag">Ansible</span>
+          <span class="skill-tag">AWS</span>
+          <span class="skill-tag">Docker Compose</span>
+          <span class="skill-tag">Docker Swarm</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-card-icon">🔍</div>
+        <div class="skill-card-title">Qualité & Monitoring</div>
+        <div class="skill-tags">
+          <span class="skill-tag">SonarQube</span>
+          <span class="skill-tag">Nexus</span>
+          <span class="skill-tag">Trivy</span>
+          <span class="skill-tag">Prometheus</span>
+          <span class="skill-tag">Grafana</span>
+          <span class="skill-tag">Postman</span>
+          <span class="skill-tag">Swagger</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJETS GITHUB -->
+<section id="projets" class="projects-section">
+  <div class="section-inner">
+    <h2 class="section-title">Projets GitHub</h2>
+
+    <div class="github-banner">
+      <div class="github-avatar">👩‍💻</div>
+      <div>
+        <div class="github-handle">github.com/zeineb-boujmil</div>
+        <div class="github-sub">Retrouvez tous mes projets et contributions open source</div>
+      </div>
+      <a href="https://github.com/" target="_blank" class="github-link">↗ Voir le profil</a>
+    </div>
+
+    <div class="projects-grid">
+
+      <div class="proj-card"> 
+  <div class="proj-header">
+    <div class="proj-icon">🔧</div>
+    <span class="proj-status status-live">✓ Finalisé</span>
+  </div>
+
+  <div class="proj-name">DevSecOps CI/CD Platform on AWS</div>
+
+  <div class="proj-desc">
+    Projet DevOps complet réalisé sur AWS avec deux machines EC2 : une machine principale utilisée comme serveur d’administration et d’automatisation, et une machine cliente servant de cible de déploiement. Le projet couvre toute la chaîne de livraison logicielle : gestion Git/GitLab, déploiement manuel sur Tomcat, pipelines CI/CD avec Jenkins, stockage d’artifacts dans Nexus, analyse qualité avec SonarQube, automatisation avec Ansible, conteneurisation avec Docker/Docker Compose/Docker Swarm, notifications Slack/Mail et déploiement Kubernetes.
+  </div>
+
+  <div class="proj-stack">
+    <span class="tag">AWS EC2</span>
+    <span class="tag">GitLab</span>
+    <span class="tag">Jenkins</span>
+    <span class="tag">Tomcat</span>
+    <span class="tag">Maven</span>
+    <span class="tag">Nexus</span>
+    <span class="tag">SonarQube</span>
+    <span class="tag">Ansible</span>
+    <span class="tag">Docker</span>
+    <span class="tag">Docker Compose</span>
+    <span class="tag">Docker Swarm</span>
+    <span class="tag">Kubernetes</span>
+    <span class="tag">Slack</span>
+  </div>
+
+  <a href="https://gitlab.com/zeinebboujmil0/firstproject" target="_blank" class="proj-link">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+    </svg>
+    Voir sur GitLab
+  </a>
+      </div>
+ 
+      <div class="proj-card"> 
+        <div class="proj-header">
+          <div class="proj-icon">🤖</div>
+          <span class="proj-status status-live">✓ Finalisé</span>
+        </div>
+
+        <div class="proj-name">UrbanBot AI</div>
+
+        <div class="proj-desc">
+          Chatbot intelligent développé avec Python et Streamlit, utilisant Gemma via Ollama pour détecter l’intention utilisateur et consommer l’API Open-Meteo afin de fournir des réponses météo naturelles et contextualisées.
+        </div>
+
+        <div class="proj-stack">
+          <span class="tag">Python</span>
+          <span class="tag">Streamlit</span>
+          <span class="tag">Ollama</span>
+          <span class="tag">Gemma 3</span>
+          <span class="tag">Open-Meteo API</span>
+        </div>
+
+        <a href="https://github.com/zeinebBoujmil/urbanbot-ai/tree/main" target="_blank" class="proj-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+          </svg>
+          Voir sur GitHub
+        </a>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-header">
+          <div class="proj-icon">✅</div>
+          <span class="proj-status status-live">✓ Finalisé</span>
+        </div>
+
+        <div class="proj-name">Task Manager API</div>
+
+        <div class="proj-desc">
+          API REST sécurisée de gestion de tâches avec authentification JWT.
+          Le projet permet l'inscription et la connexion des utilisateurs, la création,
+          la consultation, la modification et la suppression de tâches personnelles.
+          Il intègre aussi une gestion des rôles utilisateur/admin, une documentation Swagger,
+          des filtres par statut et priorité, une pagination, ainsi qu'un test de disponibilité de l'API.
+        </div>
+
+        <div class="proj-stack">
+          <span class="tag">Node.js</span>
+          <span class="tag">Express</span>
+          <span class="tag">MongoDB</span>
+          <span class="tag">Mongoose</span>
+          <span class="tag">JWT</span>
+          <span class="tag">Swagger</span>
+          <span class="tag">Jest</span>
+          <span class="tag">Supertest</span>
+        </div>
+
+        <a href="https://github.com/zeinebBoujmil/task-manager-api" target="_blank" class="proj-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+          </svg>
+          Voir sur GitHub
+        </a>
+      </div>
+<!--
+      <div class="proj-card">
+        <div class="proj-header">
+          <div class="proj-icon">📦</div>
+          <span class="proj-status status-live">✓ Finalisé</span>
+        </div>
+        <div class="proj-name">Module Gestion de Stock — Industrie 4.0</div>
+        <div class="proj-desc">Module complet de gestion de stock avec scan de codes-barres, internationalisation i18n et suivi Agile Scrum. Développé en contexte industriel avec Angular et Spring Boot.</div>
+        <div class="proj-stack">
+          <span class="tag">Angular</span><span class="tag">Spring Boot</span><span class="tag">SQL</span><span class="tag">i18n</span>
+        </div>
+        <a href="https://github.com/" target="_blank" class="proj-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          Voir sur GitHub
+        </a>
+      </div>
+
+      -->
+      
+
+      <div class="proj-card"> 
+        <div class="proj-header">
+          <div class="proj-icon">🎬</div>
+          <span class="proj-status status-live">✓ Finalisé</span>
+        </div>
+
+        <div class="proj-name">Cinetica</div>
+
+        <div class="proj-desc">
+          Application web de découverte de films et séries développée avec Next.js et TypeScript. Elle consomme l’API TMDB pour afficher les contenus populaires, mieux notés, en cours de diffusion ainsi que les détails et crédits des films/séries. Le projet intègre une authentification avec NextAuth, une connexion Google, une recherche globale, un mode sombre/clair, une navigation par sidebar et un système de favoris par utilisateur via localStorage.
+        </div>
+
+        <div class="proj-stack">
+          <span class="tag">Next.js</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">React</span>
+          <span class="tag">TMDB API</span>
+          <span class="tag">NextAuth</span>
+          <span class="tag">Google Auth</span>
+          <span class="tag">React Query</span>
+          <span class="tag">Tailwind CSS</span>
+          <span class="tag">LocalStorage</span>
+        </div>
+
+        <a href="https://github.com/zeinebBoujmil/cinetica/tree/main" target="_blank" class="proj-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+          </svg>
+          Voir sur GitHub
+        </a>
+      </div>
+ 
+      <div class="proj-card" style="border-style: dashed; opacity: 0.55; cursor: default;">
+        <div class="proj-header">
+          <div class="proj-icon">➕</div>
+          <span class="proj-status status-wip">À venir</span>
+        </div>
+        <div class="proj-name">Prochain projet</div>
+        <div class="proj-desc">Un nouveau projet arrive bientôt. Suivez mon GitHub pour rester au courant de mes prochaines réalisations.</div>
+        <div class="proj-stack">
+          <span class="tag">???</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FORMATION -->
+<section id="formation" class="formation-bg">
+  <div class="section-inner">
+    <h2 class="section-title">Formation</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-period">Sept 2023 → Août 2026 (en cours)</div>
+        <div class="edu-degree">Diplôme d'Ingénieur en Informatique (Alternance)</div>
+        <div class="edu-school">École Sup Galilée · Université Sorbonne Paris Nord · Villetaneuse</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-period">Sept 2020 → Juin 2023</div>
+        <div class="edu-degree">Licence en Sciences Informatiques — Génie Logiciel & SI</div>
+        <div class="edu-school">Institut Supérieur d'Informatique (ISI) · Tunisie, Ariana</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-inner">
+    <h2 class="section-title">Certifications</h2>
+
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-period">Fév 2026 → Mai 2026</div>
+        <div class="edu-degree">Certification pratique DevOps / Cloud</div>
+        <div class="edu-school">CI/CD · Docker · Kubernetes · Terraform · Prometheus · Cloud</div>
+      </div>
+
+   
+    </div>
+  </div>
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="section-inner">
+    <div class="contact-card">
+      <div class="contact-name">Travaillons ensemble</div>
+      <p style="color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">Ouverte aux opportunités après août 2026</p>
+      <div class="contact-links">
+        <a href="mailto:zeinebboujmil0@gmail.com" class="contact-chip">✉ zeinebboujmil0@gmail.com</a>
+        <a href="tel:+33753833978" class="contact-chip">📞 +33 7 53 83 39 78</a>
+        <a href="https://www.linkedin.com/in/zeineb-boujmil-226a61204/" target="_blank" class="contact-chip">in LinkedIn</a>
+        <a href="https://github.com/" target="_blank" class="contact-chip">⌥ GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Zeineb Boujmil · Ingénieure en Informatique · Paris, France
+</footer>
+
+</body>
+</html>
